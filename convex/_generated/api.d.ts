@@ -11,6 +11,7 @@
 import type * as audit from "../audit.js";
 import type * as lib_loanMath from "../lib/loanMath.js";
 import type * as loans from "../loans.js";
+import type * as reports from "../reports.js";
 
 import type {
   ApiFromModules,
@@ -22,6 +23,7 @@ declare const fullApi: ApiFromModules<{
   audit: typeof audit;
   "lib/loanMath": typeof lib_loanMath;
   loans: typeof loans;
+  reports: typeof reports;
 }>;
 
 /**

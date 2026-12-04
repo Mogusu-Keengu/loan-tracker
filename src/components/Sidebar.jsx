@@ -3,6 +3,7 @@ import { useLoans } from "../context/LoanContext";
 const LINKS = [
   { id: "dashboard", label: "Analytics", icon: "◔" },
   { id: "borrowers", label: "Borrowers", icon: "☰" },
+  { id: "reports", label: "Reports", icon: "▤" },
   { id: "audit", label: "Audit log", icon: "✎" },
 ];
 

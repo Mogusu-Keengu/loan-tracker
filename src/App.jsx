@@ -8,6 +8,8 @@ import Borrowers from "./pages/Borrowers";
 import AuditLog from "./pages/AuditLog";
 import Login from "./pages/Login";
 import { useLoans } from "./context/LoanContext";
+import Reports from "./pages/Reports";
+import ReportBanner from "./components/ReportBanner";
 
 export default function App() {
   const { user, loans, loading } = useLoans();
@@ -27,8 +29,10 @@ export default function App() {
       <div className="flex min-h-screen flex-col md:flex-row">
         <Sidebar page={page} onNavigate={setPage} onNewLoan={() => setShowNewLoan(true)} />
         <main className="flex-1 p-4 md:p-8">
+          {page === "dashboard" && <ReportBanner onGo={() => setPage("reports")} />}
           {page === "dashboard" && <Dashboard onOpenLoan={setOpenLoanId} />}
           {page === "borrowers" && <Borrowers onOpenLoan={setOpenLoanId} />}
+          {page === "reports" && <Reports />}
           {page === "audit" && <AuditLog />}
         </main>
       </div>

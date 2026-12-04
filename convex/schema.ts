@@ -56,4 +56,18 @@ export default defineSchema({
     name: v.string(),
     value: v.number(),
   }).index("by_name", ["name"]),
+
+    // One saved Excel report per week. Rows are only ever added.
+  reports: defineTable({
+    weekStart: v.string(), // the Monday of the week, YYYY-MM-DD
+    weekNumber: v.number(),
+    year: v.number(),
+    fileName: v.string(),
+    storageId: v.id("_storage"),
+    generatedAt: v.string(), // ISO date and time
+    generatedBy: v.string(),
+    activeLoans: v.number(),
+    totalOwed: v.number(),
+    overdueAmount: v.number(),
+  }).index("by_weekStart", ["weekStart"]),
 });
