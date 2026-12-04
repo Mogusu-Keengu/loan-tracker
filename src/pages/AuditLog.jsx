@@ -3,8 +3,20 @@ import GlassCard from "../components/GlassCard";
 import { useLoans } from "../context/LoanContext";
 import { money, dateTimeLabel } from "../utils/format";
 
-const FILTERS = [{ id: "all", label: "All" }, { id: "PAYMENT_RECORDED", label: "Payments" }, { id: "LOAN_CREATED", label: "New loans" }];
-const ACTION_LABEL = { PAYMENT_RECORDED: ["Payment recorded", "bg-emerald-400/20 text-emerald-200"], LOAN_CREATED: ["Loan created", "bg-violet-500/25 text-violet-200"] };
+// const FILTERS = [{ id: "all", label: "All" }, { id: "PAYMENT_RECORDED", label: "Payments" }, { id: "LOAN_CREATED", label: "New loans" }];
+// const ACTION_LABEL = { PAYMENT_RECORDED: ["Payment recorded", "bg-emerald-400/20 text-emerald-200"], LOAN_CREATED: ["Loan created", "bg-violet-500/25 text-violet-200"] };
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "PAYMENT_RECORDED", label: "Payments" },
+  { id: "LOAN_CREATED", label: "New loans" },
+  { id: "USER_EVENT", label: "Users" },
+];
+
+const ACTION_LABEL = {
+  PAYMENT_RECORDED: ["Payment recorded", "bg-emerald-400/20 text-emerald-200"],
+  LOAN_CREATED: ["Loan created", "bg-violet-500/25 text-violet-200"],
+  USER_EVENT: ["User change", "bg-sky-400/20 text-sky-200"],
+};
 
 export default function AuditLog() {
   const { audit } = useLoans();

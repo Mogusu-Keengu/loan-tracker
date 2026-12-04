@@ -9,9 +9,13 @@
  */
 
 import type * as audit from "../audit.js";
+import type * as auth from "../auth.js";
+import type * as lib_access from "../lib/access.js";
+import type * as lib_audit from "../lib/audit.js";
 import type * as lib_loanMath from "../lib/loanMath.js";
 import type * as loans from "../loans.js";
 import type * as reports from "../reports.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -21,9 +25,13 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   audit: typeof audit;
+  auth: typeof auth;
+  "lib/access": typeof lib_access;
+  "lib/audit": typeof lib_audit;
   "lib/loanMath": typeof lib_loanMath;
   loans: typeof loans;
   reports: typeof reports;
+  users: typeof users;
 }>;
 
 /**
@@ -52,4 +60,8 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authPassword: import("@convex-dev/auth/components/password/_generated/component.js").ComponentApi<"authPassword">;
+  authUsername: import("@convex-dev/auth/components/username/_generated/component.js").ComponentApi<"authUsername">;
+};

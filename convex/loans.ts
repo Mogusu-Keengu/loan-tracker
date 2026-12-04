@@ -1,26 +1,23 @@
+
+
+
 import { ConvexError, v } from "convex/values";
-import { mutation, query, MutationCtx } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 import { Doc } from "./_generated/dataModel";
 import { interestType, paymentMethod } from "./schema";
 import { totalToRepay } from "./lib/loanMath";
-
-// Until login is added, every action is recorded under this name.
-// Later, replace it with the signed-in user's name.
-const ACTOR = "Admin";
+// import { actorName, requireUser } from "./lib/access";
+import { actorName, requireSuperAdmin, requireUser } from "./lib/access";
+import { writeAudit } from "./lib/audit";
 
 const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
-
-async function writeAudit(
-  ctx: MutationCtx,
-  entry: Omit<Doc<"auditLogs">, "_id" | "_creationTime" | "at" | "actor">
-) {
-  await ctx.db.insert("auditLogs", { at: new Date().toISOString(), actor: ACTOR, ...entry });
-}
 
 // All loans with their payments, in the shape the React app already uses
 export const list = query({
   args: {},
   handler: async (ctx) => {
+    await requireUser(ctx);
+
     const loans = await ctx.db.query("loans").collect();
     const payments = await ctx.db.query("payments").collect();
 
@@ -72,6 +69,8 @@ export const create = mutation({
     termMonths: v.number(),
   },
   handler: async (ctx, args) => {
+    const { user } = await requireSuperAdmin(ctx);
+
     // The browser checks these too, but the server never trusts the browser
     const borrower = args.borrower.trim();
     const idNumber = args.idNumber.trim();
@@ -116,7 +115,7 @@ export const create = mutation({
       createdAt: new Date().toISOString().slice(0, 10),
     });
 
-    await writeAudit(ctx, {
+    await writeAudit(ctx, actorName(user), {
       action: "LOAN_CREATED",
       loanId: code,
       borrower,
@@ -138,6 +137,8 @@ export const addPayment = mutation({
     reference: v.string(),
   },
   handler: async (ctx, args) => {
+    const { user } = await requireSuperAdmin(ctx);
+
     const loan = await ctx.db
       .query("loans")
       .withIndex("by_code", (q) => q.eq("code", args.loanId))
@@ -174,12 +175,12 @@ export const addPayment = mutation({
       amount: args.amount,
       method: args.method,
       reference: storedReference,
-      recordedBy: ACTOR,
+      recordedBy: actorName(user),
       date: new Date().toISOString(),
     });
 
     const balanceAfter = Math.max(0, balance - args.amount);
-    await writeAudit(ctx, {
+    await writeAudit(ctx, actorName(user), {
       action: "PAYMENT_RECORDED",
       loanId: loan.code,
       borrower: loan.borrower,
